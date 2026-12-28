@@ -1,5 +1,8 @@
 {
-  "name": "ci-audit",
+  "name": "@logismikolabs/ci-audit",
+  "publishConfig": {
+    "access": "public"
+  },
   "version": "0.1.0",
   "description": "Repository and CI hygiene scanner: lint GitHub Actions workflows for unpinned actions, missing permissions, timeouts, concurrency and script injection, and audit repository settings through the GitHub API.",
   "type": "module",

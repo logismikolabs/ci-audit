@@ -53,10 +53,16 @@
 
 ## Installation
 
-Install directly from the latest GitHub Release (no npm registry or auth required):
+Install from npm:
 
 ```bash
-npm install https://github.com/logismikolabs/ci-audit/releases/download/v0.1.0/ci-audit-0.1.0.tgz
+npm install -D @logismikolabs/ci-audit
+```
+
+Or run it without installing it first:
+
+```bash
+npx @logismikolabs/ci-audit --help
 ```
 
 Or run directly from source:
@@ -70,6 +76,16 @@ node dist/cli.js --help
 ```
 
 The package publishes a `ci-audit` bin when installed.
+
+## GitHub Actions
+
+```yaml
+- uses: logismikolabs/ci-audit@v0.1.0
+  with:
+    args: scan . --report ci-audit.md
+```
+
+`args` is passed straight to the `ci-audit` CLI, and `version` selects the npm release to run (default `latest`).
 
 ## Quick start
 
@@ -100,7 +116,7 @@ Settings endpoints return `403` when the token or plan cannot read them (for exa
 ## Library
 
 ```ts
-import { lintWorkflow, scanRepository, auditRepository, createGitHubClient } from 'ci-audit';
+import { lintWorkflow, scanRepository, auditRepository, createGitHubClient } from '@logismikolabs/ci-audit';
 
 const findings = lintWorkflow(workflowYaml, '.github/workflows/ci.yml');
 const scan = await scanRepository(process.cwd());

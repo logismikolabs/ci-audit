@@ -57,7 +57,7 @@
             <a class="btn btn-ghost" href="https://github.com/logismikolabs/ci-audit">View Source</a>
           </div>
           <div class="install-box">
-            <code id="install-cmd">npm install https://github.com/logismikolabs/ci-audit/releases/download/v0.1.0/ci-audit-0.1.0.tgz</code>
+            <code id="install-cmd">npm install -D @logismikolabs/ci-audit</code>
             <button class="copy-btn" type="button" onclick="copyInstall()">Copy</button>
           </div>
         </div>
@@ -154,7 +154,7 @@ GITHUB_TOKEN=... node dist/cli.js audit logismikolabs/tokencheck --report ci-aud
             <span>TypeScript</span>
             <span>API</span>
           </div>
-          <pre><code>import { lintWorkflow, createGitHubClient, auditRepository } from 'ci-audit';
+          <pre><code>import { lintWorkflow, createGitHubClient, auditRepository } from '@logismikolabs/ci-audit';
 
 const findings = lintWorkflow(workflowYaml, '.github/workflows/ci.yml');
 const client = createGitHubClient({ token: process.env.GITHUB_TOKEN ?? '' });

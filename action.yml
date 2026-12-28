@@ -1,0 +1,23 @@
+name: 'ci-audit'
+description: 'Repository and CI hygiene scanner: workflow hardening rules and GitHub repository settings audit'
+author: 'Logismiko Labs'
+branding:
+  icon: 'shield'
+  color: 'teal'
+
+inputs:
+  args:
+    description: 'Arguments passed to the ci-audit CLI'
+    required: false
+    default: 'scan .'
+  version:
+    description: 'Version of @logismikolabs/ci-audit to run'
+    required: false
+    default: 'latest'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run ci-audit
+      shell: bash
+      run: npx --yes @logismikolabs/ci-audit@${{ inputs.version }} ${{ inputs.args }}
