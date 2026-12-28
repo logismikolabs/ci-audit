@@ -1,0 +1,17 @@
+# ci-audit
+
+> Repository and CI hygiene scanner: lint GitHub Actions workflows for unpinned actions, missing permissions, timeouts, concurrency and script injection, and audit repository settings through the GitHub API.
+
+- Repository: https://github.com/logismikolabs/ci-audit
+- Documentation: https://logismikolabs.github.io/ci-audit/
+- Releases: https://github.com/logismikolabs/ci-audit/releases
+- Maintainer: Logismiko Labs (https://logismikolabs.github.io/)
+
+## Install
+
+npm install https://github.com/logismikolabs/ci-audit/releases/download/v0.1.0/ci-audit-0.1.0.tgz
+
+## Quick CLI Usage
+
+npx ci-audit scan . --report ci-audit.md
+GITHUB_TOKEN=... npx ci-audit audit logismikolabs/tokencheck --report ci-audit.md

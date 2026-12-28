@@ -1,6 +1,27 @@
+<p align="center">
+  <img src="./assets/social-preview.svg" alt="ci-audit by Logismiko Labs: GitHub Actions and repository hygiene scanner" width="100%" />
+</p>
+
 # ci-audit
 
 > Repository and CI hygiene scanner: lint GitHub Actions workflows for unpinned actions, missing permissions, timeouts, concurrency and script injection, and audit repository settings through the GitHub API.
+
+<p align="center">
+  <img src="https://img.shields.io/badge/TypeScript-7.0-3178C6?logo=typescript&logoColor=white" alt="TypeScript 7.0" />
+  <img src="https://img.shields.io/badge/Rules-18-0D9488" alt="18 rules" />
+  <img src="https://img.shields.io/badge/Node.js-%E2%89%A520-339933?logo=node.js&logoColor=white" alt="Node.js >= 20" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0D9488" alt="License: MIT" /></a>
+  <a href="https://github.com/logismikolabs"><img src="https://img.shields.io/badge/by-Logismiko_Labs-0B1220?logo=github&logoColor=2DD4BF" alt="by Logismiko Labs" /></a>
+  <a href="https://github.com/logismikolabs/ci-audit/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/logismikolabs/ci-audit/ci.yml?branch=main" alt="CI" /></a>
+  <a href="https://github.com/logismikolabs/ci-audit/releases"><img src="https://img.shields.io/github/v/release/logismikolabs/ci-audit" alt="Latest release" /></a>
+</p>
+
+<p align="center">
+  <a href="https://logismikolabs.github.io/ci-audit/"><img src="https://img.shields.io/badge/Documentation-334155?style=for-the-badge" alt="Documentation" /></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Quick_Start-0F766E?style=for-the-badge" alt="Quick Start" /></a>
+  <a href="#rules"><img src="https://img.shields.io/badge/Rules-334155?style=for-the-badge" alt="Rules" /></a>
+  <a href="#library"><img src="https://img.shields.io/badge/Library-334155?style=for-the-badge" alt="Library" /></a>
+</p>
 
 `ci-audit` is a TypeScript CLI and library with two halves:
 
@@ -30,7 +51,15 @@
 | `secret-scanning-disabled` | warning | repo | Secret scanning is not enabled |
 | `secret-scanning-push-protection` | info | repo | Push protection is not enabled |
 
-## Install and run from source
+## Installation
+
+Install directly from the latest GitHub Release (no npm registry or auth required):
+
+```bash
+npm install https://github.com/logismikolabs/ci-audit/releases/download/v0.1.0/ci-audit-0.1.0.tgz
+```
+
+Or run directly from source:
 
 ```bash
 git clone https://github.com/logismikolabs/ci-audit.git
@@ -89,6 +118,12 @@ Exports: `lintWorkflow`, `lintWorkflowObject`, `scanRepository`, `auditRepositor
 - The GitHub audit reads a fixed set of settings. It does not check rulesets, environments, organisation policies, or secret scanning alert counts.
 - Local scanning reads `.github/workflows` and the dependabot config only; other repository configuration is not examined.
 
+## Ecosystem
+
+- [Documentation site](https://logismikolabs.github.io/ci-audit/): features, workflow, and quick start.
+- Writing: [The architecture review checklist](https://logismikolabs.com/writing/architecture-review-checklist.html) and [The post-launch checklist](https://logismikolabs.com/writing/post-launch-checklist.html).
+- [Logismiko Labs](https://github.com/logismikolabs): the other open-source tools and standards from this studio.
+
 ## Development
 
 ```bash
@@ -98,6 +133,21 @@ npm run build
 npm test
 ```
 
+## Changelog
+
+See [CHANGELOG.md](./CHANGELOG.md) for release history.
+
 ## License
 
-[MIT](./LICENSE) Copyright (c) 2026 [logismikolabs](https://github.com/logismikolabs)
+MIT © [logismikolabs](https://github.com/logismikolabs)
+
+---
+
+<p align="center">
+  <a href="https://github.com/logismikolabs">
+    <img src="./assets/logismikolabs.jpg" alt="Logismiko Labs: Measured tools for shipping software." width="560" />
+  </a>
+</p>
+<p align="center">
+  Built and maintained by <a href="https://github.com/logismikolabs"><strong>Logismiko Labs</strong></a> · <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+</p>

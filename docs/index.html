@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ci-audit: GitHub Actions and Repository Hygiene Scanner | Logismiko Labs</title>
+  <meta name="description" content="Repository and CI hygiene scanner: lint GitHub Actions workflows for unpinned actions, missing permissions, timeouts, concurrency and script injection, and audit repository settings through the GitHub API." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.github.io/ci-audit/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ci-audit: Logismiko Labs" />
+  <meta property="og:title" content="ci-audit: GitHub Actions and Repository Hygiene Scanner" />
+  <meta property="og:description" content="Eighteen rules for workflow hardening and repository settings, in one report." />
+  <meta property="og:url" content="https://logismikolabs.github.io/ci-audit/" />
+  <meta property="og:image" content="https://logismikolabs.github.io/ci-audit/assets/social-preview.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ci-audit: GitHub Actions and Repository Hygiene Scanner" />
+  <meta name="twitter:description" content="Eighteen rules for workflow hardening and repository settings, in one report." />
+  <meta name="twitter:image" content="https://logismikolabs.github.io/ci-audit/assets/social-preview.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="#">
+        <img src="./favicon.svg" alt="" width="26" height="26" />
+        <span>ci-audit</span>
+        <span class="brand-pill">v0.1.0</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu"><label for="nav-toggle" class="nav-toggle-btn">Menu</label>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#usage">Usage</a>
+        <a href="https://logismikolabs.github.io/">Logismiko Labs</a>
+        <a href="https://github.com/logismikolabs/ci-audit">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Logismiko Labs · Open Source</div>
+          <h1>CI hygiene, measured and reported.</h1>
+          <p class="lead">
+            Lints GitHub Actions workflows for hardening gaps and audits repository settings through
+            the GitHub API, with 18 rules and one report for both.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#usage">Quick Start</a>
+            <a class="btn btn-ghost" href="https://github.com/logismikolabs/ci-audit/releases">Releases</a>
+            <a class="btn btn-ghost" href="https://github.com/logismikolabs/ci-audit">View Source</a>
+          </div>
+          <div class="install-box">
+            <code id="install-cmd">npm install https://github.com/logismikolabs/ci-audit/releases/download/v0.1.0/ci-audit-0.1.0.tgz</code>
+            <button class="copy-btn" type="button" onclick="copyInstall()">Copy</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="../assets/social-preview.svg" alt="ci-audit by Logismiko Labs: GitHub Actions and repository hygiene scanner" />
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>What It Checks</h2>
+          <p>Eighteen rules split across a local scan and a GitHub API audit, graded by severity.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Workflow Linting</h3>
+            <p>Unpinned actions, missing or write-all permissions, missing job timeouts, missing concurrency, untrusted expressions in <code>run</code> steps, <code>pull_request_target</code> use, and invalid YAML.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Repository Scan</h3>
+            <p>Notes missing workflow files and a missing Dependabot configuration in the checkout.</p>
+          </article>
+          <article class="feature-card">
+            <h3>GitHub Settings Audit</h3>
+            <p>Branch protection, required status checks and reviews, Actions state, default workflow token permissions, Dependabot alerts, secret scanning, and push protection.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Graceful API Handling</h3>
+            <p>Settings endpoints that answer 403 are reported as notes, so an audit completes with a limited token or plan.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Reports</h3>
+            <p>Findings sorted by severity, with terminal output, a Markdown report, and JSON results.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Exit Codes</h3>
+            <p>Configurable <code>--fail-on error|warning|info</code> so the gate matches your workflow policy.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section section-muted">
+      <div class="container">
+        <div class="section-header">
+          <h2>How It Works</h2>
+          <p>Scan locally in CI, or audit repositories where a token is available.</p>
+        </div>
+        <div class="pipe">
+          <article class="pipe-step">
+            <span class="pipe-num">Step 1</span>
+            <h3>Scan workflows</h3>
+            <p>Every YAML file under <code>.github/workflows</code> is parsed and checked against the workflow rules.</p>
+          </article>
+          <article class="pipe-step">
+            <span class="pipe-num">Step 2</span>
+            <h3>Audit settings</h3>
+            <p>With a token, the audit reads branch protection, permissions, alerts, and scanning settings.</p>
+          </article>
+          <article class="pipe-step">
+            <span class="pipe-num">Step 3</span>
+            <h3>Sort findings</h3>
+            <p>Findings are graded and sorted, with concrete fixes in the message.</p>
+          </article>
+          <article class="pipe-step">
+            <span class="pipe-num">Step 4</span>
+            <h3>Report</h3>
+            <p>Text, Markdown, and JSON output, with exit code 1 at or above the fail-on level.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="usage" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Quick Start</h2>
+          <p>Run the local scan anywhere; pass a token to audit repository settings.</p>
+        </div>
+        <div class="code-card">
+          <div class="code-head">
+            <span>Shell</span>
+            <span>CLI</span>
+          </div>
+          <pre><code>npm install
+npm run build
+node dist/cli.js scan . --report ci-audit.md
+GITHUB_TOKEN=... node dist/cli.js audit logismikolabs/tokencheck --report ci-audit.md</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head">
+            <span>TypeScript</span>
+            <span>API</span>
+          </div>
+          <pre><code>import { lintWorkflow, createGitHubClient, auditRepository } from 'ci-audit';
+
+const findings = lintWorkflow(workflowYaml, '.github/workflows/ci.yml');
+const client = createGitHubClient({ token: process.env.GITHUB_TOKEN ?? '' });
+const repoFindings = await auditRepository(client, { owner: 'logismikolabs', repo: 'tokencheck' });</code></pre>
+        </div>
+        <p>
+          Workflow checks are static and conservative: a tag ref is a warning even though it is common
+          practice. Token permissions and the full rule list are documented in the
+          <a href="https://github.com/logismikolabs/ci-audit#readme">README</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <strong>ci-audit</strong> by <a href="https://logismikolabs.github.io/">Logismiko Labs</a> · MIT License
+      </div>
+      <div>
+        <a href="./llms.txt">llms.txt</a> ·
+        <a href="https://github.com/logismikolabs/ci-audit">GitHub</a> ·
+        <a href="https://github.com/logismikolabs/ci-audit/releases">Releases</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function copyInstall() {
+      const text = document.getElementById('install-cmd').textContent;
+      navigator.clipboard?.writeText(text);
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    }
+  </script>
+</body>
+</html>
