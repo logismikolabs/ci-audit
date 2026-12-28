@@ -79,6 +79,17 @@ describe('workflow linting', () => {
     );
     const findings = lintWorkflow(injection, 'ci.yml');
     expect(findings.some((finding) => finding.rule === 'script-injection' && finding.severity === 'error')).toBe(true);
+
+    const headCommit = goodWorkflow.replace(
+      '      - run: npm test',
+      '      - run: echo "${{ github.event.head_commit.message }}"',
+    );
+    const workflowRun = goodWorkflow.replace(
+      '      - run: npm test',
+      '      - run: echo "${{ github.event.workflow_run.head_branch }}"',
+    );
+    expect(rules(headCommit)).toContain('script-injection');
+    expect(rules(workflowRun)).toContain('script-injection');
   });
 
   it('notes pull_request_target workflows', () => {
@@ -127,7 +138,9 @@ describe('local repository scan', () => {
 describe('GitHub API audit', () => {
   it('parses owner/repo arguments', () => {
     expect(parseRepoRef('logismikolabs/tokencheck')).toEqual({ owner: 'logismikolabs', repo: 'tokencheck' });
+    expect(parseRepoRef(' logismikolabs/tokencheck ')).toEqual({ owner: 'logismikolabs', repo: 'tokencheck' });
     expect(() => parseRepoRef('not-a-repo')).toThrow('owner/repo');
+    expect(() => parseRepoRef(' / ')).toThrow('owner/repo');
   });
 
   it('reports repository setting findings from API responses', async () => {

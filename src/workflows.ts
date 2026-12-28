@@ -13,7 +13,8 @@ function triggersOf(workflow: Record<string, unknown>): string[] {
   return [];
 }
 
-const UNTRUSTED = /github\.(?:head_ref|event\.(?:issue|pull_request|comment|review|discussion)\.(?:title|body)|event\.pull_request\.head\.ref)/;
+const UNTRUSTED =
+  /github\.(?:head_ref|event\.(?:issue|pull_request|comment|review|discussion)\.(?:title|body)|event\.pull_request\.head\.(?:ref|label)|event\.head_commit\.(?:message|author\.(?:name|email))|event\.workflow_run\.(?:head_branch|display_title)|event\.pages\[\d+\]\.page_name)/;
 const EXPRESSION = /\$\{\{([\s\S]*?)\}\}/g;
 
 function lintRun(run: string, file: string, job: string, step: number): Finding[] {

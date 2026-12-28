@@ -13,6 +13,7 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-0D9488" alt="License: MIT" /></a>
   <a href="https://github.com/logismikolabs"><img src="https://img.shields.io/badge/by-Logismiko_Labs-0B1220?logo=github&logoColor=2DD4BF" alt="by Logismiko Labs" /></a>
   <a href="https://github.com/logismikolabs/ci-audit/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/logismikolabs/ci-audit/ci.yml?branch=main" alt="CI" /></a>
+  <a href="https://www.npmjs.com/package/@logismikolabs/ci-audit"><img src="https://img.shields.io/npm/v/@logismikolabs/ci-audit?label=npm" alt="npm version" /></a>
   <a href="https://github.com/logismikolabs/ci-audit/releases"><img src="https://img.shields.io/github/v/release/logismikolabs/ci-audit" alt="Latest release" /></a>
 </p>
 

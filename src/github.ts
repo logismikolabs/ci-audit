@@ -155,9 +155,9 @@ export async function auditRepository(client: GitHubClient, target: RepoRef): Pr
 }
 
 export function parseRepoRef(value: string): RepoRef {
-  const parts = value.split('/');
-  if (parts.length !== 2 || !parts[0] || !parts[1]) {
+  const parts = value.trim().split('/');
+  if (parts.length !== 2 || !parts[0]?.trim() || !parts[1]?.trim()) {
     throw new Error(`Repository must be written as owner/repo (got ${value})`);
   }
-  return { owner: parts[0], repo: parts[1] };
+  return { owner: parts[0].trim(), repo: parts[1].trim() };
 }
