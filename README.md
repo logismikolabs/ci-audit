@@ -140,6 +140,7 @@ Exports: `lintWorkflow`, `lintWorkflowObject`, `scanRepository`, `auditRepositor
 - [Documentation site](https://logismikolabs.github.io/ci-audit/): features, workflow, and quick start.
 - Writing: [The architecture review checklist](https://logismikolabs.com/writing/architecture-review-checklist.html) and [The post-launch checklist](https://logismikolabs.com/writing/post-launch-checklist.html).
 - [Logismiko Labs](https://github.com/logismikolabs): the other open-source tools and standards from this studio.
+- Need help fixing what these checks find? See [Logismiko Labs services](https://logismikolabs.com/#services).
 
 ## Development
 
